@@ -1,0 +1,34 @@
+{
+  "name": "kernel-optimizer",
+  "description": "AscendC 算子自动优化 Agent - 分析 matmul 算子、识别优化机会、生成优化代码",
+  "skills": [
+    "tensor-expert",
+    "cutlass-expert",
+    "kernel-extension-architect",
+    "optimization-agent"
+  ],
+  "trigger": [
+    "优化 AscendC kernel",
+    "analyze matmul performance",
+    "optimize matrix multiply",
+    "kernel optimization"
+  ],
+  "input": {
+    "kernel_file": "path/to/kernel.asc",
+    "constraints": {
+      "max_ub_kb": 192,
+      "max_l1_kb": 1024,
+      "target_arch": "dav-3510"
+    }
+  },
+  "output": {
+    "analysis": "documents/optimization/analysis_report.md",
+    "optimized_code": "documents/optimization/matmul_optimized_*.asc",
+    "test_plan": "documents/optimization/test_plan.md"
+  },
+  "rules": {
+    "require_file_line_refs": true,
+    "no_hallucinated_apis": true,
+    "preserve_original_interface": true
+  }
+}

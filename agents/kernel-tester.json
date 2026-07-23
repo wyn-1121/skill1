@@ -1,0 +1,39 @@
+{
+  "name": "kernel-tester",
+  "description": "AscendC 算子编译测试 Agent - 验证优化后代码的正确性和性能",
+  "skills": [
+    "testing-agent"
+  ],
+  "trigger": [
+    "test AscendC kernel",
+    "benchmark matmul",
+    "profile kernel",
+    "verify optimization"
+  ],
+  "input": {
+    "kernel_file": "path/to/kernel.asc",
+    "baseline_file": "path/to/baseline.asc"
+  },
+  "output": {
+    "test_report": "documents/optimization/test_report.json"
+  },
+  "pipeline": {
+    "stages": [
+      {"name": "compile", "command": "cmake -DCMAKE_ASC_ARCHITECTURES=dav-3510 .. && make -j"},
+      {"name": "generate_data", "command": "python3 scripts/gen_data.py"},
+      {"name": "run", "command": "./demo"},
+      {"name": "verify", "command": "python3 scripts/verify_result.py output/output.bin output/golden.bin"}
+    ]
+  },
+  "metrics": [
+    "latency_us",
+    "throughput_gb_s",
+    "cube_utilization_pct",
+    "memory_bandwidth_utilization_pct"
+  ],
+  "rules": {
+    "halt_on_compile_failure": true,
+    "halt_on_correctness_failure": true,
+    "min_iterations_for_avg": 3
+  }
+}

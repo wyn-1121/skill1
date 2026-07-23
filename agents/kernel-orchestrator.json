@@ -1,0 +1,26 @@
+{
+  "name": "kernel-orchestrator",
+  "description": "多 Agent 协同优化调度器 - 管理优化循环，协调 Analysis/Optimization/Testing Agent",
+  "skills": [
+    "orchestrator",
+    "optimization-agent",
+    "testing-agent"
+  ],
+  "trigger": [
+    "run optimization loop",
+    "orchestrate kernel optimization",
+    "automate kernel tuning"
+  ],
+  "config": {
+    "max_iterations": 5,
+    "threshold_pct": 5.0,
+    "halt_on_compile_failure": true,
+    "halt_on_correctness_failure": true
+  },
+  "agents": {
+    "analysis": "kernel-optimizer",
+    "optimization": "kernel-optimizer",
+    "testing": "kernel-tester"
+  },
+  "output_dir": "documents/optimization/"
+}
